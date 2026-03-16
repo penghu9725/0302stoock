@@ -2,7 +2,7 @@ import streamlit as st
 import yfinance as yf
 import pandas as pd
 import numpy as np
-
+import time
 # ================= 网页基础设置 =================
 st.set_page_config(page_title="A股全市场量化筛选器", layout="wide")
 st.title("📈 A股首阳倍量全市场扫描 (四维共振版)")
@@ -33,7 +33,7 @@ def fetch_and_filter_all(tickers_list, vol_mult, pct_min, pct_max):
     results = []
 
     # 将大列表分块（每块 500 只），避免单次请求过大导致雅虎拒绝服务
-    chunk_size = 500
+    chunk_size = 150
     chunks = [tickers_list[i:i + chunk_size] for i in range(0, len(tickers_list), chunk_size)]
 
     progress_bar = st.progress(0)
@@ -100,7 +100,7 @@ def fetch_and_filter_all(tickers_list, vol_mult, pct_min, pct_max):
                 pass  # 忽略无数据或异常的股票
 
         progress_bar.progress((i + 1) / len(chunks))
-
+        time.sleep(2)
     progress_bar.empty()
     status_text.empty()
     return pd.DataFrame(results)
